@@ -2,6 +2,8 @@
 
 A free, fast Next.js website starter for local service businesses, by [Shinn Foundry](https://shinnfoundry.com).
 
+**[See the full kits with live demos →](https://shinnfoundry.com/kits)** Roofing, HVAC, remodeling, med spa, auto repair, barbershop, and landscaping.
+
 **Stack:** Next.js 16 App Router, React 19, Tailwind CSS 4, TypeScript, Resend.
 
 ## What's inside
@@ -31,14 +33,14 @@ Any host that runs Next.js works: Vercel, Netlify, Render, Railway, Cloudflare, 
 
 ## Want the full kit?
 
-The paid Shinn Foundry kits are built around one trade each (roofing, HVAC, remodeling, med spa, auto repair, barbershop) and add:
+The paid Shinn Foundry kits are built around one trade each (roofing, HVAC, remodeling, med spa, auto repair, barbershop, landscaping) and add:
 
 - A page for every town you serve, for local search
 - Gallery with lightbox, reviews page, and an MDX blog
 - Trade specific sections: emergency bars, booking wizards, before and after sliders, price menus, maintenance plans
 - Real photos, a photo shot list, free updates, and email support
 
-Live demos and pricing: **[shinnfoundry.com](https://shinnfoundry.com)**
+Live demos and pricing: **[shinnfoundry.com/kits](https://shinnfoundry.com/kits)**
 
 Rather not set it up yourself? [Done for you setup](https://shinnfoundry.com/setup).
 
