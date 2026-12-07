@@ -14,6 +14,8 @@ export const contactSchema = z
     service: optionalText(100),
     budget: optionalText(60),
     urgency: optionalText(60),
+    /** "How did you hear about us?" Shows owners which channels send leads, including AI assistants that analytics files as direct. */
+    source: optionalText(80),
     preferredTime: optionalText(60),
     message: optionalText(4000),
     /** Honeypot. Real people never fill this in. */
@@ -25,7 +27,18 @@ export const contactSchema = z
     }
   });
 
-export type ContactFields = "name" | "email" | "phone" | "service" | "budget" | "urgency" | "preferredTime" | "message";
+/** Default answers for "How did you hear about us?". AI assistants are listed because those visits usually show as direct in analytics. */
+export const DEFAULT_SOURCE_OPTIONS = [
+  "Google search",
+  "Google Maps",
+  "ChatGPT or another AI assistant",
+  "Facebook or Instagram",
+  "A friend or neighbor",
+  "Saw our truck or sign",
+  "Other",
+];
+
+export type ContactFields = "name" | "email" | "phone" | "service" | "budget" | "urgency" | "source" | "preferredTime" | "message";
 
 export type ContactState = {
   status: "idle" | "success" | "error";

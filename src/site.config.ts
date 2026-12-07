@@ -166,6 +166,9 @@ export const siteConfig: SiteConfigShape = {
     },
   ],
 
+  // SAMPLE REVIEWS: written for the demo, not from real customers.
+  // Replace every one with real reviews (with permission) before this site goes live.
+  // Publishing made up reviews on a real business's site breaks FTC rules.
   reviews: [
     {
       name: "Maria G.",

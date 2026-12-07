@@ -22,7 +22,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const raw = Object.fromEntries(formData);
   // Text values only, minus the honeypot, so the form can refill itself after an error.
   const values: ContactState["values"] = {};
-  for (const key of ["name", "email", "phone", "service", "budget", "urgency", "preferredTime", "message"] as const) {
+  for (const key of ["name", "email", "phone", "service", "budget", "urgency", "source", "preferredTime", "message"] as const) {
     const v = raw[key];
     if (typeof v === "string") values[key] = v;
   }
@@ -48,7 +48,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     return { status: "error", message: "Please fix the highlighted fields.", fieldErrors, values };
   }
 
-  const { name, email, phone, service, budget, urgency, preferredTime, message } = parsed.data;
+  const { name, email, phone, service, budget, urgency, source, preferredTime, message } = parsed.data;
   const isBooking = Boolean(preferredTime);
 
   // Live demos show the real success state without sending email, so visitors can try every form.
@@ -85,6 +85,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       ["Preferred time", preferredTime],
       ["Urgency", urgency],
       [siteConfig.form?.budgetLabel ?? "Budget", budget],
+      ["Heard about us", source],
     ] as [string, string | undefined][]
   ).filter((r): r is [string, string] => Boolean(r[1]));
 

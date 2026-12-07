@@ -151,6 +151,11 @@ export type SiteConfigShape = {
     /** Label for the budget select, for example "Property size". Defaults to "Budget range". */
     budgetLabel?: string;
     urgencyOptions?: string[];
+    /**
+     * Choices for "How did you hear about us?". Leave out for the defaults (which include AI assistants),
+     * or pass an empty array to hide the field.
+     */
+    sourceOptions?: string[];
   };
 
   cta: { label: string; href: string };

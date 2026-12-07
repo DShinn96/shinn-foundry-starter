@@ -11,6 +11,7 @@ A free, fast Next.js website starter for local service businesses, by [Shinn Fou
 - Home, Services with a page per service, About, Contact, Privacy, Terms, and a 404
 - LocalBusiness, Service, FAQ, and Breadcrumb schema, a sitemap, robots, llms.txt, Open Graph image, and app icons
 - A lead form with server validation, spam protection, a rate limit, and email delivery through Resend
+- A "How did you hear about us?" field with AI assistants as a choice, since those leads usually show up as direct in analytics
 - Security headers and a Content Security Policy built from your config
 - Accessible by default: skip link, labelled fields, focus rings, and 44px tap targets
 - One typed config file, `src/site.config.ts`, runs the whole site
@@ -26,6 +27,13 @@ npm run dev
 ```
 
 Open http://localhost:3000, then edit `src/site.config.ts` with your business details.
+
+## Security
+
+- No secrets in the browser. The Resend key and contact emails are read only on the server; the only `NEXT_PUBLIC_` values are the site URL and demo mode.
+- `.env.example` ships with empty keys, and `.env*` files are gitignored.
+- Security headers and a Content Security Policy are set in `next.config.ts`.
+- The sample reviews in `src/site.config.ts` were written for the demo. Replace them with real ones before launch; made up reviews on a real business's site break FTC rules.
 
 ## Deploy
 
@@ -43,6 +51,8 @@ The paid Shinn Foundry kits are built around one trade each (roofing, HVAC, remo
 Live demos and pricing: **[shinnfoundry.com/kits](https://shinnfoundry.com/kits)**
 
 Rather not set it up yourself? [Done for you setup](https://shinnfoundry.com/setup).
+
+**Want to know when a new trade kit drops?** [Email me](mailto:support@shinnfoundry.com?subject=Notify%20me%20about%20new%20Shinn%20Foundry%20kits) with the trade you build for most and I'll let you know when it's out.
 
 ## License
 

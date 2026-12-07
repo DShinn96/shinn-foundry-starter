@@ -43,6 +43,7 @@ type ClientProps = ContactFormProps & {
   budgetOptions: string[];
   budgetLabel?: string;
   urgencyOptions: string[];
+  sourceOptions: string[];
 };
 
 /** Client half of the lead form. It gets only the fields it shows, never the whole site config. */
@@ -54,6 +55,7 @@ export function ContactFormClient({
   budgetOptions,
   budgetLabel = "Budget range",
   urgencyOptions,
+  sourceOptions,
 }: ClientProps) {
   const [state, action, pending] = useActionState(sendContact, initial);
   const err = state.fieldErrors ?? {};
@@ -116,6 +118,16 @@ export function ContactFormClient({
             <select key={`budget-${v.budget ?? ""}`} id="budget" name="budget" className={t.input} defaultValue={v.budget ?? ""}>
               <option value="">Choose one</option>
               {budgetOptions.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </Field>
+        )}
+        {sourceOptions.length > 0 && (
+          <Field id="source" label="How did you hear about us? (optional)" error={err.source} t={t}>
+            <select key={`source-${v.source ?? ""}`} id="source" name="source" className={t.input} defaultValue={v.source ?? ""}>
+              <option value="">Choose one</option>
+              {sourceOptions.map((o) => (
                 <option key={o}>{o}</option>
               ))}
             </select>
